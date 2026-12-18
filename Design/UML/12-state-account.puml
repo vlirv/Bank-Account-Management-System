@@ -1,0 +1,15 @@
+@startuml state-account
+!include style.iuml
+title State Diagram – Bank Account
+hide empty description
+[*] --> Active : openAccount()\n[unique number, balance >= 0]
+state Active {
+  [*] --> NoTransactions
+  NoTransactions --> HasTransactions : deposit / withdraw
+  HasTransactions --> HasTransactions : deposit / withdraw
+}
+Active --> Active : checkBalance() / displayStatement()
+Active --> Active : withdraw [amount > balance]\n/ "Insufficient balance"
+Active --> Closed : closeAccount()
+Closed --> [*] : node and transactions deleted
+@enduml

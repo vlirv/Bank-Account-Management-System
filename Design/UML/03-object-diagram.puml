@@ -1,0 +1,49 @@
+@startuml object-diagram
+!include style.iuml
+title Object Diagram – Example State of the Linked Lists
+
+object "bank : Bank" as bank {
+  head = acc101
+}
+object "acc101 : Account" as acc101 {
+  accountNumber = 101
+  customerName = "Ali"
+  balance = 70.0
+}
+object "acc102 : Account" as acc102 {
+  accountNumber = 102
+  customerName = "Sara"
+  balance = 200.0
+}
+object "acc103 : Account" as acc103 {
+  accountNumber = 103
+  customerName = "Omar"
+  balance = 50.0
+  transHead = nullptr
+  next = nullptr
+}
+object "t1 : Transaction" as t1 {
+  type = "Deposit"
+  amount = 100.0
+  balanceAfter = 150.0
+}
+object "t2 : Transaction" as t2 {
+  type = "Withdrawal"
+  amount = 80.0
+  balanceAfter = 70.0
+  next = nullptr
+}
+object "t3 : Transaction" as t3 {
+  type = "Deposit"
+  amount = 50.0
+  balanceAfter = 200.0
+  next = nullptr
+}
+
+bank --> acc101 : head
+acc101 -right-> acc102 : next
+acc102 -right-> acc103 : next
+acc101 --> t1 : transHead
+t1 --> t2 : next
+acc102 --> t3 : transHead
+@enduml

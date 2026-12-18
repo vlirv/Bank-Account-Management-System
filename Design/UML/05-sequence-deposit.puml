@@ -1,0 +1,32 @@
+@startuml sequence-deposit
+!include style.iuml
+title Sequence Diagram – Deposit Money
+autonumber
+actor User
+participant "main()\nMenu" as Menu
+participant "bank : Bank" as Bank
+participant "acc : Account" as Acc
+participant "t : Transaction" as T
+
+User -> Menu : choose 2
+Menu -> Bank : deposit()
+Bank -> User : ask account number
+User -> Bank : number
+Bank -> Bank : acc = findAccount(number)
+alt acc == nullptr
+  Bank -> User : "Account not found"
+else found
+  Bank -> User : ask amount
+  User -> Bank : amount
+  alt amount <= 0
+    Bank -> User : "Invalid amount"
+  else valid
+    Bank -> Acc : balance += amount
+    Bank -> Acc : addTransaction("Deposit", amount)
+    create T
+    Acc -> T : new Transaction("Deposit", amount, balance)
+    Acc -> Acc : append T to end of transaction list
+    Bank -> User : "Deposit successful. New balance"
+  end
+end
+@enduml

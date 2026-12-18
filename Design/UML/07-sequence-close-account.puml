@@ -1,0 +1,31 @@
+@startuml sequence-close-account
+!include style.iuml
+title Sequence Diagram – Close Bank Account
+autonumber
+actor User
+participant "main()\nMenu" as Menu
+participant "bank : Bank" as Bank
+participant "acc : Account" as Acc
+
+User -> Menu : choose 6
+Menu -> Bank : closeAccount()
+Bank -> User : ask account number
+User -> Bank : number
+alt head is the account (first node)
+  Bank -> Bank : temp = head\nhead = head.next
+else search the rest
+  Bank -> Bank : walk with prev and current
+  alt not found
+    Bank -> User : "Account not found"
+  else middle or last node
+    Bank -> Bank : prev.next = current.next\ntemp = current
+  end
+end
+opt account was found and unlinked (temp != nullptr)
+  Bank -> Acc : clearTransactions()
+  Acc -> Acc : delete every transaction node
+  Bank -> Acc : delete account node (temp)
+  destroy Acc
+  Bank -> User : "Account closed"
+end
+@enduml

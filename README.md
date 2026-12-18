@@ -12,7 +12,8 @@ Bank-Account-Management-System/
 │   ├── SRS.docx
 │   └── SRS.md
 ├── Design/            2. Design
-│   └── Design.md
+│   ├── Design.md
+│   └── UML/       UML diagrams (.puml sources + images/)
 ├── Implementation/    3. Implementation (C++ code)
 ├── Testing/           4. Testing (results and screenshots)
 └── Documentation/     5. Report and presentation

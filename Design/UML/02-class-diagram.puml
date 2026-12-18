@@ -1,0 +1,50 @@
+@startuml class-diagram
+!include style.iuml
+title Class Diagram
+hide empty members
+
+class Transaction {
+  + type : string
+  + amount : double
+  + balanceAfter : double
+  + next : Transaction*
+  --
+  + Transaction(type, amount, balanceAfter)
+}
+
+class Account {
+  + accountNumber : int
+  + customerName : string
+  + balance : double
+  + transHead : Transaction*
+  + next : Account*
+  --
+  + Account(number, name, balance)
+  + addTransaction(type, amount) : void
+  + printTransactions() : void
+  + clearTransactions() : void
+}
+
+class Bank {
+  - head : Account*
+  --
+  + Bank()
+  + ~Bank()
+  + findAccount(number) : Account*
+  + openAccount() : void
+  + deposit() : void
+  + withdraw() : void
+  + checkBalance() : void
+  + displayStatement() : void
+  + closeAccount() : void
+  + displayAll() : void
+}
+
+Bank "1" *-- "0..*" Account : head >
+Account "1" *-- "0..*" Transaction : transHead >
+Account --> "0..1" Account : next
+Transaction --> "0..1" Transaction : next
+
+note bottom of Bank : Manages the main singly linked list\n(accounts). No arrays or std::list.
+note bottom of Transaction : One node of an account's\ntransaction history list.
+@enduml

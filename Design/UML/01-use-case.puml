@@ -1,0 +1,35 @@
+@startuml use-case
+!include style.iuml
+title Use Case Diagram – Bank Account Management System
+left to right direction
+actor "Bank Clerk\n(User)" as User
+rectangle "Bank Account Management System" {
+  usecase "Open New Account" as UC1
+  usecase "Deposit Money" as UC2
+  usecase "Withdraw Money" as UC3
+  usecase "Check Account Balance" as UC4
+  usecase "Display Account Statement" as UC5
+  usecase "Close Bank Account" as UC6
+  usecase "Display All Accounts" as UC7
+  usecase "Exit" as UC8
+  usecase "Search Account" as S
+  usecase "Record Transaction" as T
+  usecase "Check Sufficient Balance" as CB
+}
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+User --> UC7
+User --> UC8
+UC2 ..> S : <<include>>
+UC3 ..> S : <<include>>
+UC4 ..> S : <<include>>
+UC5 ..> S : <<include>>
+UC6 ..> S : <<include>>
+UC2 ..> T : <<include>>
+UC3 ..> T : <<include>>
+UC3 ..> CB : <<include>>
+@enduml

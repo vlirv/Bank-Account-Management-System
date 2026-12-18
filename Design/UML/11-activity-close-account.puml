@@ -1,0 +1,32 @@
+@startuml activity-close-account
+!include style.iuml
+title Activity Diagram – Close Account (Delete Node)
+start
+:Read account number;
+if (head == nullptr?) then (yes)
+  :Print "No accounts";
+  stop
+endif
+->no;
+if (head.accountNumber == number?) then (yes - first node)
+  :temp = head;
+  :head = head.next;
+else (no)
+  :prev = head\ncurrent = head.next;
+  while (current != nullptr AND\ncurrent.accountNumber != number?) is (yes)
+    :prev = current;
+    :current = current.next;
+  endwhile (no)
+  if (current == nullptr?) then (yes)
+    :Print "Account not found";
+    stop
+  endif
+  ->no (middle or last node);
+  :prev.next = current.next;
+  :temp = current;
+endif
+:Delete all transaction nodes of temp;
+:Delete temp;
+:Print "Account closed";
+stop
+@enduml
