@@ -14,7 +14,5 @@ Bank-Account-Management-System/
 ├── Design/            2. Design
 │   ├── Design.md
 │   └── UML/       UML diagrams (.puml sources + images/)
-├── Implementation/    3. Implementation (C++ code)
-├── Testing/           4. Testing (results and screenshots)
-└── Documentation/     5. Report and presentation
+└── Implementation/    3. Implementation (C++ code)
 ```
